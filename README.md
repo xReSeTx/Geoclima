@@ -1,6 +1,6 @@
 # 🌍 GeoClima
 
-Aplicación web interactiva para **explorar los países del mundo** y consultar **el tiempo en directo** de su capital.
+Web interactiva para **explorar los países del mundo** y consultar **el tiempo en directo** de su capital.
 Proyecto final (ENDTERM) del módulo **M04 · Lenguajes de Marcas y Sistemas de Gestión de Información**.
 
 🔗 **Web en Vercel:** https://NOMBRE-PROYECTO.vercel.app *(pendiente de despliegue)*
