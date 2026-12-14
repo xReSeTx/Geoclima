@@ -14,8 +14,8 @@ ENDTERM **M04 - Lenguajes de Marcas y Sistemas de Gestión de Información**.
 |---|---|
 | **Temática** | Guía interactiva de países del mundo con información meteorológica en tiempo real. |
 | **Objetivo** | Hacer una web interactiva para explorar los países del mundo y para poder planificar viajes. |
-| **Target** | Viajeros, estudiantes y curiosos de la geografía de 14 a 45 años. |
-| **Alcance** | Global (incluye todos los países y territorios del mundo). |
+| **Target** | Viajeros, estudiantes y curiosos de la geografía. |
+| **Alcance** | Global (ya que incluye todos los países y territorios del mundo). |
 | **Nombre del sitio** | GeoClima |
 | **Logo del sitio** | [`assets/logo.svg`](assets/logo.svg) |
 | **Paleta de colores** | Primario **Teal**: `#00796B` (700), oscuro `#004D40` (900), claro `#B2DFDB` (100) · Acento **Amber**: `#FFC107` (500) · Texto `#212121` · Texto secundario `#5F6368` · Bordes `#BDBDBD` |
