@@ -1,12 +1,3 @@
-/* =========================================================
-   main.js · Lógica principal de GeoClima
-   - Carga los países desde la API (async/await + try...catch)
-   - Buscador y filtros en tiempo real
-   - Dibuja las tarjetas, el panel de detalle y la tabla
-   - Pide el tiempo de la capital seleccionada
-   ========================================================= */
-
-// Regiones del Banco Mundial (código → nombre corto en español)
 const NOMBRES_REGION = {
   EAS: 'Asia oriental y Pacífico',
   ECS: 'Europa y Asia central',
@@ -19,25 +10,19 @@ const NOMBRES_REGION = {
 
 const formatoNumero = new Intl.NumberFormat('es-ES');
 
-// Estado de la aplicación
 let paises = [];
-let peticionTiempoActual = 0; // evita mostrar el tiempo de un país anterior si se hace clic rápido
+let peticionTiempoActual = 0;
 
-// Referencias al DOM
 const lista = document.getElementById('lista-paises');
 const estado = document.getElementById('estado-paises');
 const buscador = document.getElementById('buscador');
 const filtroRegion = document.getElementById('filtro-region');
 const selectorOrden = document.getElementById('orden');
 
-/* ---------- Utilidades ---------- */
-
-/** Pasa a minúsculas y quita las tildes: "Japón" → "japon". */
 function normalizarTexto(texto) {
   return texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 }
 
-/** Convierte un país de la API en un objeto más cómodo de usar. */
 function adaptarPais(pais) {
   const capital = pais.capitalCity || 'Sin capital';
   const tieneCoordenadas = pais.latitude !== '' && pais.longitude !== '';
@@ -49,21 +34,19 @@ function adaptarPais(pais) {
     region: pais.region.id,
     regionES: NOMBRES_REGION[pais.region.id] ?? pais.region.value.trim(),
     ingresos: pais.incomeLevel.value.trim(),
-    poblacion: pais.poblacion?.valor ?? 0, // 0 = sin datos
+    poblacion: pais.poblacion?.valor ?? 0,
     anioPoblacion: pais.poblacion?.anio ?? '',
     bandera: urlBandera(pais.iso2Code),
-    // En el Banco Mundial, latitud y longitud son las de la capital
+  
     coordenadas: tieneCoordenadas ? [Number(pais.latitude), Number(pais.longitude)] : null,
     textoBusqueda: normalizarTexto(`${pais.name} ${capital}`)
   };
 }
 
-/** Texto de población, o "Sin datos" si la API no la tiene. */
 function textoPoblacion(pais) {
   return pais.poblacion > 0 ? `${formatoNumero.format(pais.poblacion)} hab.` : 'Sin datos';
 }
 
-/** Si una bandera no existe en el CDN, se muestra el logo en su lugar. */
 function banderaDeRespaldo(imagen) {
   imagen.addEventListener('error', () => { imagen.src = 'assets/logo.svg'; }, { once: true });
 }
@@ -74,7 +57,6 @@ function mostrarEstado(texto, tipo = 'normal') {
   estado.classList.toggle('cargando', tipo === 'cargando');
 }
 
-/* ---------- 1. Carga de países (API externa) ---------- */
 async function cargarPaises() {
   mostrarEstado('Cargando países…', 'cargando');
 
@@ -89,7 +71,6 @@ async function cargarPaises() {
     console.error('Error al cargar los países:', error);
     mostrarEstado('No se han podido cargar los países. Comprueba tu conexión a Internet.', 'error');
 
-    // Botón para reintentar
     const reintentar = document.createElement('button');
     reintentar.type = 'button';
     reintentar.className = 'boton';
@@ -102,7 +83,6 @@ async function cargarPaises() {
   }
 }
 
-/* ---------- 2. Buscador y filtros en tiempo real ---------- */
 function aplicarFiltros() {
   const texto = normalizarTexto(buscador.value);
   const region = filtroRegion.value;
@@ -122,7 +102,6 @@ function aplicarFiltros() {
   mostrarEstado(`Mostrando ${resultado.length} de ${paises.length} países y territorios.`);
 }
 
-/* ---------- 3. Dibujar las tarjetas ---------- */
 function crearTarjeta(pais) {
   const item = document.createElement('li');
   const tarjeta = document.createElement('article');
@@ -159,7 +138,7 @@ function crearTarjeta(pais) {
 }
 
 function pintarTarjetas(listaPaises) {
-  lista.replaceChildren(); // vacía la lista sin recargar la página
+  lista.replaceChildren();
 
   if (listaPaises.length === 0) {
     const vacio = document.createElement('li');
@@ -169,13 +148,11 @@ function pintarTarjetas(listaPaises) {
     return;
   }
 
-  // DocumentFragment: se añaden todas las tarjetas al DOM de una sola vez
   const fragmento = document.createDocumentFragment();
   listaPaises.forEach((pais) => fragmento.append(crearTarjeta(pais)));
   lista.append(fragmento);
 }
 
-/* ---------- 4. Panel de detalle + tiempo ---------- */
 function mostrarDetalle(pais) {
   document.getElementById('detalle-titulo').textContent = pais.nombre;
   const bandera = document.getElementById('detalle-bandera');
@@ -191,7 +168,6 @@ function mostrarDetalle(pais) {
 
   abrirDetalle();
 
-  // En móvil el panel queda debajo de las tarjetas: lo llevamos a la vista
   if (window.matchMedia('(max-width: 63.99rem)').matches) {
     document.getElementById('detalle').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -214,7 +190,7 @@ async function cargarTiempo(pais) {
     const [latitud, longitud] = pais.coordenadas;
     const datos = await obtenerTiempo(latitud, longitud);
 
-    if (idPeticion !== peticionTiempoActual) return; // el usuario ya eligió otro país
+    if (idPeticion !== peticionTiempoActual) return;
 
     pintarTiempo(contenedor, pais, datos.current);
   } catch (error) {
@@ -226,7 +202,7 @@ async function cargarTiempo(pais) {
 
 function pintarTiempo(contenedor, pais, actual) {
   const { texto, icono } = describirTiempo(actual.weather_code, actual.is_day === 1);
-  const hora = actual.time.slice(11, 16); // hora local del lugar, formato "HH:MM"
+  const hora = actual.time.slice(11, 16);
 
   const titulo = document.createElement('h4');
   titulo.textContent = `Tiempo ahora en ${pais.capital}`;
@@ -248,7 +224,6 @@ function pintarTiempo(contenedor, pais, actual) {
   contenedor.replaceChildren(titulo, principal, detalles);
 }
 
-/* ---------- 5. Tabla de continentes (datos calculados) ---------- */
 function pintarTablaContinentes() {
   const resumen = {};
 
@@ -285,7 +260,6 @@ function pintarTablaContinentes() {
   document.getElementById('tabla-continentes').replaceChildren(...filas);
 }
 
-/* ---------- Inicio de la aplicación ---------- */
 function iniciar() {
   iniciarTema();
   iniciarTamanoFuente();
@@ -294,7 +268,6 @@ function iniciar() {
   iniciarDetalle();
   iniciarFormulario();
 
-  // Eventos del buscador y filtros: se actualiza mientras se escribe
   buscador.addEventListener('input', aplicarFiltros);
   filtroRegion.addEventListener('change', aplicarFiltros);
   selectorOrden.addEventListener('change', aplicarFiltros);
