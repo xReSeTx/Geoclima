@@ -1,4 +1,4 @@
-# 🌍 GeoClima
+# GeoClima
 
 Web interactiva para **explorar los países del mundo** y consultar **el tiempo en directo** de su capital.
 ENDTERM **M04 - Lenguajes de Marcas y Sistemas de Gestión de Información**.
@@ -8,7 +8,7 @@ ENDTERM **M04 - Lenguajes de Marcas y Sistemas de Gestión de Información**.
 
 ---
 
-## 📋 Tabla de planificación
+## Tabla de planificación
 
 | Requisito | Respuesta |
 |---|---|
@@ -29,7 +29,7 @@ ENDTERM **M04 - Lenguajes de Marcas y Sistemas de Gestión de Información**.
 
 ---
 
-## ✏️ Bocetos
+## Bocetos
 
 | Móvil (Mobile-First) | Escritorio |
 |---|---|
@@ -37,7 +37,7 @@ ENDTERM **M04 - Lenguajes de Marcas y Sistemas de Gestión de Información**.
 
 ---
 
-## 🗂️ Estructura del proyecto
+## Estructura del proyecto
 
 ```
 /
@@ -58,14 +58,14 @@ ENDTERM **M04 - Lenguajes de Marcas y Sistemas de Gestión de Información**.
 
 ---
 
-## ⚙️ Funcionamiento
+## Funcionamiento
 
 ### 1. Cabecera y navegación
 - El menú indica en **qué sección estás** (resaltado en ámbar) mientras haces scroll.
 - En móvil el menú se **colapsa** en un botón ☰.
 - Botones **A− / A+** para cambiar el tamaño de la letra y **🌙 / ☀️** para el modo oscuro. Las preferencias se guardan en `localStorage`.
 
-> 📸 *Captura: cabecera en móvil con el menú desplegado*
+>  *Captura: cabecera en móvil con el menú desplegado*
 
 ### 2. Explorar países (buscador + filtros)
 - Los países y su población se cargan desde la **API del Banco Mundial** con `fetch` y `async/await` (dos peticiones en paralelo con `Promise.all`) dentro de un `try...catch`. Ninguna API necesita clave.
@@ -78,12 +78,12 @@ ENDTERM **M04 - Lenguajes de Marcas y Sistemas de Gestión de Información**.
 - Al pulsar **"Ver tiempo"** se abre un panel con los datos del país y se consulta **Open-Meteo** con las coordenadas de la capital.
 - El panel se puede **minimizar (▲/▼)** o **cerrar (✕)**.
 
-> 📸 *Captura: panel de detalle con el tiempo de una capital*
+>  *Captura: panel de detalle con el tiempo de una capital*
 
 ### 4. Regiones del mundo en cifras
 - Tabla calculada con JavaScript a partir de los datos de la API: número de países, población total y país más poblado de cada región.
 
-> 📸 *Captura: tabla de regiones*
+>  *Captura: tabla de regiones*
 
 ### 5. Formulario "Planifica tu viaje"
 - Campos: nombre, email, continente (`<select>`), fecha, número de viajeros, mensaje y casilla de privacidad.
@@ -93,18 +93,16 @@ ENDTERM **M04 - Lenguajes de Marcas y Sistemas de Gestión de Información**.
 
 ---
 
-## 🤖 Declaración transparente de IA
+## Declaración transparente de IA
 
 | Herramienta | Uso concreto |
 |---|---|
-| Claude (Anthropic) | Lluvia de ideas sobre la temática, propuesta de estructura de archivos, generación de una primera versión del código HTML, CSS y JavaScript, y de los bocetos en SVG. |
+| Claude | Lista de todas las bases de datos que pueda usar para la web, Ideas para el diseño de la web, propuesta de estructura de archivos, ayuda en corrección de errores en el HMTL, CSS y javascript. |
 | *(Añade aquí lo que hayas hecho tú: cambios, pruebas, correcciones…)* | |
-
-Todo el código ha sido revisado, probado y adaptado por mí. Entiendo y puedo explicar cada parte.
 
 ---
 
-## 🚀 Ejecutar en local
+## Ejecutar en local
 
 No hace falta instalar nada: abre `index.html` en el navegador o usa la extensión **Live Server** de VS Code.
 
