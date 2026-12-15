@@ -1,15 +1,6 @@
-/* =========================================================
-   ui.js · Controles de la interfaz
-   - Modo oscuro / claro
-   - Tamaño de letra (A− / A+)
-   - Menú hamburguesa colapsable
-   - Indicador de la sección activa en el menú
-   - Panel de detalle (minimizar / cerrar)
-   ========================================================= */
-
 const raiz = document.documentElement;
 
-/* ---------- Modo oscuro / claro ---------- */
+/* ---------- Modo oscuro y claro ---------- */
 function aplicarTema(tema) {
   const botonTema = document.getElementById('btn-tema');
   const iconoTema = document.getElementById('icono-tema');
@@ -38,14 +29,13 @@ function iniciarTema() {
   });
 }
 
-/* ---------- Tamaño de letra ---------- */
+/* ---------- Tamaño de las letras ---------- */
 const ESCALA_MIN = 0.875;
 const ESCALA_MAX = 1.25;
 const PASO_ESCALA = 0.125;
 
 function aplicarEscala(escala) {
   raiz.style.setProperty('--escala', escala);
-  // Se desactivan los botones cuando se llega al límite (acción no permitida)
   document.getElementById('btn-fuente-menos').disabled = escala <= ESCALA_MIN;
   document.getElementById('btn-fuente-mas').disabled = escala >= ESCALA_MAX;
 }
@@ -64,7 +54,7 @@ function iniciarTamanoFuente() {
   document.getElementById('btn-fuente-mas').addEventListener('click', () => cambiar(PASO_ESCALA));
 }
 
-/* ---------- Menú hamburguesa (colapsar / desplegar) ---------- */
+/* ---------- Menú de hamburguesa ---------- */
 function iniciarMenu() {
   const cabecera = document.getElementById('cabecera');
   const botonMenu = document.getElementById('btn-menu');
@@ -79,18 +69,15 @@ function iniciarMenu() {
     ponerMenu(!cabecera.classList.contains('menu-abierto'));
   });
 
-  // Al elegir una sección en móvil, el menú se vuelve a cerrar
   document.querySelectorAll('.navegacion__enlace').forEach((enlace) => {
     enlace.addEventListener('click', () => ponerMenu(false));
   });
 
-  // La tecla Escape también cierra el menú
   document.addEventListener('keydown', (evento) => {
     if (evento.key === 'Escape') ponerMenu(false);
   });
 }
 
-/* ---------- Sección activa en el menú ---------- */
 function marcarEnlaceActivo(idSeccion) {
   document.querySelectorAll('.navegacion__enlace').forEach((enlace) => {
     const activo = enlace.getAttribute('href') === `#${idSeccion}`;
@@ -106,7 +93,6 @@ function marcarEnlaceActivo(idSeccion) {
 function iniciarNavegacionActiva() {
   const secciones = document.querySelectorAll('main section[id]');
 
-  // Se considera activa la sección que cruza la franja central de la pantalla
   const observador = new IntersectionObserver((entradas) => {
     entradas.forEach((entrada) => {
       if (entrada.isIntersecting) marcarEnlaceActivo(entrada.target.id);
@@ -117,7 +103,6 @@ function iniciarNavegacionActiva() {
   marcarEnlaceActivo('inicio');
 }
 
-/* ---------- Panel de detalle ---------- */
 function abrirDetalle() {
   const detalle = document.getElementById('detalle');
   detalle.hidden = false;
