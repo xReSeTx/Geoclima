@@ -1,11 +1,3 @@
-/* =========================================================
-   form.js · Validación en tiempo real del formulario de viaje
-   Usa la validación nativa de HTML5 (required, type="email",
-   min, max, minlength…) a través de la API "validity" del navegador,
-   y muestra mensajes propios en español mientras se escribe.
-   ========================================================= */
-
-/** Devuelve la fecha de hoy en formato AAAA-MM-DD (el que usa <input type="date">). */
 function fechaDeHoy() {
   const hoy = new Date();
   const mes = String(hoy.getMonth() + 1).padStart(2, '0');
@@ -13,7 +5,6 @@ function fechaDeHoy() {
   return `${hoy.getFullYear()}-${mes}-${dia}`;
 }
 
-/** Elige un mensaje de error según el problema que detecta el navegador. */
 function mensajeDeError(campo) {
   const v = campo.validity;
 
@@ -31,7 +22,6 @@ function mensajeDeError(campo) {
   return campo.validationMessage;
 }
 
-/** Pinta el estado (válido / inválido) de un campo y su mensaje. */
 function validarCampo(campo) {
   const error = document.getElementById(`error-${campo.id}`);
   const mensaje = mensajeDeError(campo);
@@ -60,14 +50,12 @@ function iniciarFormulario() {
   const contador = document.getElementById('contador-mensaje');
   const camposValidables = formulario.querySelectorAll('input[required], select[required]');
 
-  // No se pueden elegir fechas pasadas
   document.getElementById('fecha').min = fechaDeHoy();
 
   const actualizarBoton = () => {
     botonEnviar.disabled = !formulario.checkValidity();
   };
 
-  // Validación en tiempo real de cada campo
   camposValidables.forEach((campo) => {
     campo.addEventListener('input', () => validarCampo(campo));
     campo.addEventListener('change', () => validarCampo(campo));
@@ -80,13 +68,12 @@ function iniciarFormulario() {
   });
   formulario.addEventListener('change', actualizarBoton);
 
-  // Contador de caracteres del textarea
   mensaje.addEventListener('input', () => {
     contador.textContent = `${mensaje.value.length} / ${mensaje.maxLength} caracteres`;
   });
 
   formulario.addEventListener('submit', (evento) => {
-    evento.preventDefault(); // no recargamos la página
+    evento.preventDefault();
 
     let todoValido = true;
     camposValidables.forEach((campo) => {
@@ -110,9 +97,8 @@ function iniciarFormulario() {
     aviso.hidden = false;
   });
 
-  // Al borrar el formulario se limpian también los estados visuales
   formulario.addEventListener('reset', () => {
-    // setTimeout: esperamos a que el navegador vacíe los campos
+
     setTimeout(() => {
       limpiarEstados(formulario);
       contador.textContent = `0 / ${mensaje.maxLength} caracteres`;
