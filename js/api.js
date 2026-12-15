@@ -1,17 +1,7 @@
-/* =========================================================
-   api.js · Comunicación con las APIs externas
-   - API del Banco Mundial: países (nombre en español, capital,
-     coordenadas, región, nivel de ingresos) y población
-     (https://datahelpdesk.worldbank.org/knowledgebase/articles/889392)
-   - Open-Meteo: tiempo actual por coordenadas (https://open-meteo.com)
-   - FlagCDN: imágenes de las banderas (https://flagcdn.com)
-   Ninguna necesita clave (API key).
-   ========================================================= */
-
-// "/es/" pide los nombres en español; per_page=400 trae todos los países en una sola página
+// Pide los nombres en Español
 const URL_PAISES = 'https://api.worldbank.org/v2/es/country?format=json&per_page=400';
 
-// Indicador SP.POP.TOTL = población total; mrnev=1 = el dato más reciente disponible
+// Indica la población total
 const URL_POBLACION =
   'https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&mrnev=1&per_page=400';
 
@@ -22,11 +12,6 @@ function urlBandera(codigoIso2) {
   return `https://flagcdn.com/${codigoIso2.toLowerCase()}.svg`;
 }
 
-/**
- * Hace una petición GET y devuelve el JSON.
- * Si el servidor responde con un error (404, 500…) lanza una excepción
- * para que la capture el bloque try...catch de quien la llama.
- */
 async function pedirJSON(url) {
   const respuesta = await fetch(url);
 
@@ -37,10 +22,6 @@ async function pedirJSON(url) {
   return respuesta.json();
 }
 
-/**
- * La API del Banco Mundial responde con [información de página, lista de datos].
- * Si algo va mal devuelve un mensaje en lugar de la lista: lo tratamos como error.
- */
 async function pedirListaBancoMundial(url) {
   const datos = await pedirJSON(url);
 
@@ -51,17 +32,13 @@ async function pedirListaBancoMundial(url) {
   return datos[1];
 }
 
-/**
- * Devuelve los países con su población.
- * Las dos peticiones se lanzan a la vez con Promise.all.
- */
 async function obtenerPaises() {
   const [paises, poblaciones] = await Promise.all([
     pedirListaBancoMundial(URL_PAISES),
     pedirListaBancoMundial(URL_POBLACION)
   ]);
 
-  // Tabla rápida: código ISO3 → { valor, año }
+  // Codigo ISO
   const poblacionPorCodigo = {};
   poblaciones.forEach((dato) => {
     poblacionPorCodigo[dato.countryiso3code] = { valor: dato.value, anio: dato.date };
@@ -72,7 +49,7 @@ async function obtenerPaises() {
     .map((pais) => ({ ...pais, poblacion: poblacionPorCodigo[pais.id] ?? null }));
 }
 
-/** Devuelve el tiempo actual en unas coordenadas. */
+// Tiempo actual de país
 async function obtenerTiempo(latitud, longitud) {
   const parametros = new URLSearchParams({
     latitude: latitud,
@@ -84,10 +61,6 @@ async function obtenerTiempo(latitud, longitud) {
   return pedirJSON(`${URL_TIEMPO}?${parametros}`);
 }
 
-/**
- * Traduce el código meteorológico WMO que devuelve Open-Meteo
- * a un texto en español y un emoji.
- */
 function describirTiempo(codigo, esDeDia = true) {
   const sol = esDeDia ? '☀️' : '🌙';
   const tabla = {
