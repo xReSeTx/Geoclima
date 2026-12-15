@@ -1,21 +1,20 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <!-- Metadatos básicos: codificación y adaptación a móviles -->
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="GeoClima: explora los países del mundo, compara sus datos y consulta el tiempo en directo de su capital.">
   <title>GeoClima · Países del mundo y su tiempo en directo</title>
 
-  <!-- Logo en la pestaña (favicon) -->
+  <!-- Logo -->
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 
-  <!-- Tipografías: Montserrat (títulos) y Open Sans (texto) -->
+  <!-- Tipografías -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap">
 
-  <!-- Hoja de estilos externa -->
   <link rel="stylesheet" href="css/styles.css">
 
   <!-- Scripts con carga diferida (no bloquean el renderizado) -->
@@ -27,7 +26,7 @@
 <body>
   <a class="saltar-contenido" href="#contenido">Saltar al contenido principal</a>
 
-  <!-- ===== CABECERA ===== -->
+  <!-- CABECERA -->
   <header class="cabecera" id="cabecera">
     <a class="marca" href="#inicio" aria-label="GeoClima, ir al inicio">
       <img class="marca__logo" src="assets/logo.svg" alt="" width="40" height="40">
@@ -56,7 +55,7 @@
     </nav>
   </header>
 
-  <!-- ===== CONTENIDO PRINCIPAL ===== -->
+  <!-- Contenido principal -->
   <main id="contenido">
 
     <!-- Sección 1: Presentación -->
@@ -87,7 +86,7 @@
       </ul>
     </section>
 
-    <!-- Sección 2: Explorador de países (buscador + filtros + API) -->
+    <!-- Sección 2: Explorador de países -->
     <section class="seccion" id="explorar" aria-labelledby="titulo-explorar">
       <h2 id="titulo-explorar">Explorar países</h2>
       <p>Escribe el nombre de un país o de su capital, filtra por región y ordena los resultados.</p>
@@ -121,13 +120,12 @@
         </div>
       </form>
 
-      <!-- Zona de feedback: carga, errores y número de resultados -->
+      <!--Feedback -->
       <p class="estado" id="estado-paises" role="status" aria-live="polite">Cargando países…</p>
 
       <div class="explorar__contenido">
         <ul class="rejilla-paises" id="lista-paises" aria-label="Resultados de países"></ul>
 
-        <!-- Panel de detalle colapsable -->
         <aside class="detalle" id="detalle" aria-labelledby="detalle-titulo" hidden>
           <div class="detalle__cabecera">
             <h3 id="detalle-titulo">Detalle del país</h3>
@@ -251,7 +249,6 @@
     </section>
   </main>
 
-  <!-- ===== PIE DE PÁGINA ===== -->
   <footer class="pie">
     <p>© 2026 GeoClima · Proyecto de clase M04 Lenguajes de Marcas</p>
     <p>
