@@ -1,20 +1,10 @@
-/* =========================================================
-   GeoClima · Hoja de estilos
-   Orden: 1. Variables · 2. Reset · 3. Generales · 4. Layout
-          5. Header · 6. Hero · 7. Explorar · 8. Detalle/tiempo
-          9. Tabla · 10. Formulario · 11. Footer · 12. Media queries
-   Enfoque Mobile-First: los estilos base son para móvil y las
-   media queries amplían el diseño para pantallas grandes.
-   ========================================================= */
-
-/* ---------- 1. VARIABLES ---------- */
 :root {
-  /* Paleta (Material Palette: Primario Teal, Acento Amber) */
-  --color-primario: #00796B;        /* Teal 700 */
-  --color-primario-oscuro: #004D40; /* Teal 900 */
-  --color-primario-claro: #B2DFDB;  /* Teal 100 */
-  --color-acento: #FFC107;          /* Amber 500 */
-  --color-acento-claro: #FFF8E1;    /* Amber 50 */
+   
+  --color-primario: #00796B;        
+  --color-primario-oscuro: #004D40;
+  --color-primario-claro: #B2DFDB;
+  --color-acento: #FFC107;        
+  --color-acento-claro: #FFF8E1;   
   --color-error: #C62828;
   --color-exito: #2E7D32;
 
@@ -25,35 +15,30 @@
   --color-borde: #BDBDBD;
   --color-texto-sobre-primario: #FFFFFF;
 
-  /* Tipografía */
   --fuente-titulos: "Montserrat", system-ui, sans-serif;
   --fuente-texto: "Open Sans", system-ui, sans-serif;
-  --tam-h1: 2rem;      /* 32px */
-  --tam-h2: 1.5rem;    /* 24px */
-  --tam-h3: 1.125rem;  /* 18px */
-  --tam-texto: 1rem;   /* 16px */
+  --tam-h1: 2rem;    
+  --tam-h2: 1.5rem;   
+  --tam-h3: 1.125rem; 
+  --tam-texto: 1rem;  
   --tam-pequeno: 0.875rem;
 
-  /* Espaciados (múltiplos de 8px) */
-  --esp-xs: 0.5rem;  /* 8px  */
-  --esp-s: 1rem;     /* 16px */
-  --esp-m: 1.5rem;   /* 24px */
-  --esp-l: 2rem;     /* 32px */
-  --esp-xl: 3rem;    /* 48px */
+  --esp-xs: 0.5rem; 
+  --esp-s: 1rem;     
+  --esp-m: 1.5rem;   
+  --esp-l: 2rem;    
+  --esp-xl: 3rem;   
 
-  /* Formas, sombras y transiciones */
   --radio: 0.75rem;
   --radio-pequeno: 0.5rem;
   --sombra-suave: 0 0.125rem 0.375rem rgb(0 0 0 / 0.12);
   --sombra-elevada: 0 0.5rem 1.25rem rgb(0 0 0 / 0.18);
   --transicion: 0.2s ease;
 
-  /* Accesibilidad */
-  --tactil-min: 3rem;  /* 48px de zona táctil mínima */
-  --escala: 1;         /* la modifica JS con los botones A− / A+ */
+  --tactil-min: 3rem;  
+  --escala: 1;   
 }
 
-/* Modo oscuro: solo se redefinen las variables */
 [data-tema="oscuro"] {
   --color-primario: #4DB6AC;
   --color-primario-oscuro: #00332C;
@@ -71,7 +56,6 @@
   --sombra-elevada: 0 0.5rem 1.25rem rgb(0 0 0 / 0.6);
 }
 
-/* ---------- 2. RESET ---------- */
 *,
 *::before,
 *::after {
@@ -83,7 +67,7 @@
 html {
   font-size: calc(100% * var(--escala));
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem; /* para que el header fijo no tape los títulos */
+  scroll-padding-top: 5rem; 
 }
 
 img {
@@ -103,7 +87,6 @@ textarea {
   color: inherit;
 }
 
-/* ---------- 3. ESTILOS GENERALES ---------- */
 body {
   font-family: var(--fuente-texto);
   font-size: var(--tam-texto);
@@ -137,13 +120,11 @@ a {
 a:hover { color: var(--color-primario-oscuro); }
 [data-tema="oscuro"] a:hover { color: var(--color-acento); }
 
-/* Foco visible y consistente en todos los elementos interactivos */
 :focus-visible {
   outline: 0.1875rem solid var(--color-acento);
   outline-offset: 0.125rem;
 }
 
-/* Enlace para saltar al contenido (accesibilidad con teclado) */
 .saltar-contenido {
   position: absolute;
   left: var(--esp-s);
@@ -156,7 +137,6 @@ a:hover { color: var(--color-primario-oscuro); }
 
 .saltar-contenido:focus { top: var(--esp-xs); }
 
-/* Botones reutilizables */
 .boton {
   display: inline-flex;
   align-items: center;
@@ -241,11 +221,10 @@ a:hover { color: var(--color-primario-oscuro); }
 
 .boton-icono--claro:hover { background-color: var(--color-primario-claro); }
 
-/* ---------- 4. LAYOUT GLOBAL (CSS Grid) ---------- */
 body {
   display: grid;
-  grid-template-rows: auto 1fr auto; /* header · main · footer */
-  grid-template-columns: minmax(0, 1fr); /* evita que contenido ancho (la tabla) desborde la pantalla */
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
   min-height: 100vh;
 }
 
@@ -269,7 +248,6 @@ main {
 
 .seccion > p { color: var(--color-texto-suave); margin-bottom: var(--esp-s); }
 
-/* ---------- 5. HEADER Y NAVEGACIÓN ---------- */
 .cabecera {
   position: sticky;
   top: 0;
@@ -314,10 +292,9 @@ main {
 .herramientas {
   display: flex;
   gap: var(--esp-xs);
-  margin-left: auto; /* en pantallas muy estrechas baja de línea alineado a la derecha */
+  margin-left: auto;
 }
 
-/* En móvil el menú está colapsado y ocupa una fila completa al abrirse */
 .navegacion {
   flex-basis: 100%;
   display: none;
@@ -349,14 +326,12 @@ main {
   color: #FFFFFF;
 }
 
-/* Indicador de sección activa (lo pone JS) */
 .navegacion__enlace.activo,
 .navegacion__enlace.activo:hover {
   background-color: var(--color-acento);
   color: #212121;
 }
 
-/* ---------- 6. HERO ---------- */
 .hero {
   display: grid;
   gap: var(--esp-m);
@@ -402,7 +377,6 @@ main {
   color: var(--color-texto-suave);
 }
 
-/* ---------- 7. EXPLORAR: filtros, estado y tarjetas ---------- */
 .filtros {
   display: flex;
   flex-wrap: wrap;
@@ -431,7 +405,6 @@ main {
 
 .estado .boton { margin-left: var(--esp-xs); min-height: 2.5rem; }
 
-/* Indicador de carga animado */
 .cargando::before {
   content: "";
   display: inline-block;
@@ -505,7 +478,6 @@ main {
   color: var(--color-texto-suave);
 }
 
-/* ---------- 8. PANEL DE DETALLE Y TIEMPO ---------- */
 .detalle {
   align-self: start;
   border: 0.125rem solid var(--color-primario);
@@ -536,7 +508,6 @@ main {
   padding: var(--esp-s);
 }
 
-/* Estado colapsado del panel */
 .detalle.colapsado .detalle__cuerpo { display: none; }
 
 .detalle__bandera {
@@ -592,9 +563,8 @@ main {
 
 .tiempo__estado--error { color: var(--color-error); font-weight: 600; }
 
-/* ---------- 9. TABLA ---------- */
 .tabla-contenedor {
-  overflow-x: auto; /* scroll horizontal en móviles */
+  overflow-x: auto;
 }
 
 .tabla {
@@ -629,7 +599,6 @@ main {
 
 .tabla td.numero { text-align: right; font-variant-numeric: tabular-nums; }
 
-/* ---------- 10. FORMULARIO ---------- */
 .formulario {
   display: grid;
   gap: var(--esp-s);
@@ -657,7 +626,6 @@ main {
 
 .campo textarea { resize: vertical; }
 
-/* Estado de enfoque */
 .campo input:focus,
 .campo select:focus,
 .campo textarea:focus {
@@ -666,7 +634,6 @@ main {
   box-shadow: 0 0 0 0.25rem rgb(0 121 107 / 0.25);
 }
 
-/* Estados de validación (las clases las añade JS mientras se escribe) */
 .campo input.invalido,
 .campo select.invalido {
   border-color: var(--color-error);
@@ -726,7 +693,6 @@ main {
   font-weight: 600;
 }
 
-/* ---------- 11. FOOTER ---------- */
 .pie {
   display: flex;
   flex-direction: column;
@@ -742,7 +708,6 @@ main {
 .pie a { color: var(--color-acento); }
 .pie a:hover { color: #FFFFFF; }
 
-/* Respeta a quien prefiere menos animaciones */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -753,9 +718,6 @@ main {
   }
 }
 
-/* ---------- 12. MEDIA QUERIES (de móvil a escritorio) ---------- */
-
-/* Tablet: ≥ 768px */
 @media (min-width: 48rem) {
   :root {
     --tam-h1: 2.5rem;
@@ -765,7 +727,6 @@ main {
   main { padding: var(--esp-l) var(--esp-m); }
   .seccion { padding: var(--esp-l); }
 
-  /* El menú se muestra siempre en horizontal y se oculta la hamburguesa */
   .boton-menu { display: none; }
 
   .navegacion,
@@ -788,14 +749,12 @@ main {
   .campo--ancho { grid-column: 1 / -1; }
 }
 
-/* Escritorio: ≥ 1024px */
 @media (min-width: 64rem) {
   .hero {
     grid-template-columns: 3fr 2fr;
     align-items: center;
   }
 
-  /* Tarjetas a la izquierda y panel de detalle fijo a la derecha */
   .explorar__contenido.con-detalle {
     grid-template-columns: minmax(0, 1fr) 20rem;
   }
