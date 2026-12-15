@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="titulo-logo">
+  <title id="titulo-logo">Logo de GeoClima</title>
+  <!-- Globo terráqueo -->
+  <circle cx="28" cy="36" r="22" fill="#00796B"/>
+  <ellipse cx="28" cy="36" rx="10" ry="22" fill="none" stroke="#B2DFDB" stroke-width="2.5"/>
+  <line x1="6" y1="36" x2="50" y2="36" stroke="#B2DFDB" stroke-width="2.5"/>
+  <path d="M10 25 H46 M10 47 H46" stroke="#B2DFDB" stroke-width="2" fill="none"/>
+  <!-- Sol -->
+  <circle cx="50" cy="14" r="9" fill="#FFC107"/>
+  <g stroke="#FFC107" stroke-width="2.5" stroke-linecap="round">
+    <line x1="50" y1="1" x2="50" y2="3"/>
+    <line x1="63" y1="14" x2="61" y2="14"/>
+    <line x1="59.2" y1="4.8" x2="57.8" y2="6.2"/>
+    <line x1="59.2" y1="23.2" x2="57.8" y2="21.8"/>
+  </g>
+</svg>
