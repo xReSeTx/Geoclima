@@ -3,8 +3,8 @@
 Web interactiva para **explorar los países del mundo** y consultar **el tiempo en directo** de su capital.
 ENDTERM **M04 - Lenguajes de Marcas y Sistemas de Gestión de Información**.
 
-🔗 **Web en Vercel:** https://NOMBRE-PROYECTO.vercel.app *(pendiente de despliegue)*
-📁 **Repositorio:** https://github.com/USUARIO/geoclima
+🔗 **Web en Vercel:** https://geoclima-tawny.vercel.app
+📁 **Repositorio:** https://github.com/xReSeTx/Geoclima
 
 ---
 
@@ -24,8 +24,8 @@ ENDTERM **M04 - Lenguajes de Marcas y Sistemas de Gestión de Información**.
 | **Recurso externo** | FlagCDN (imágenes de banderas) · `https://flagcdn.com/{código}.svg` |
 | **Tipografía principal** | Montserrat · H1: 32px (40px en escritorio), H2: 24px (28px), H3: 18px |
 | **Tipografía secundaria** | Open Sans · párrafos 16px (1rem) |
-| **Repositorio GitHub** | https://github.com/USUARIO/geoclima |
-| **Despliegue Vercel** | https://NOMBRE-PROYECTO.vercel.app |
+| **Repositorio GitHub** | https://github.com/xReSeTx/Geoclima |
+| **Despliegue Vercel** | https://geoclima-tawny.vercel.app |
 
 ---
 
