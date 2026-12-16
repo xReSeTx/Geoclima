@@ -83,6 +83,8 @@ ENDTERM **M04 - Lenguajes de Marcas y Sistemas de Gestión de Información**.
 ### 4. Regiones del mundo en cifras
 - Tabla calculada con JavaScript a partir de los datos de la API: número de países, población total y país más poblado de cada región.
 
+<img width="1442" height="657" alt="image" src="https://github.com/user-attachments/assets/ce0454a7-0b11-4d64-b72c-248587ff1d98" />
+
 ### 5. Formulario "Planifica tu viaje"
 - Campos: nombre, email, continente (`<select>`), fecha, número de viajeros, mensaje y casilla de privacidad.
 - Validación **nativa de HTML5** (`required`, `type="email"`, `min`, `max`, `minlength`) con **mensajes en tiempo real**. El botón de enviar está **desactivado** hasta que todo es correcto.
@@ -93,11 +95,11 @@ ENDTERM **M04 - Lenguajes de Marcas y Sistemas de Gestión de Información**.
 
 ---
 
-## Uso de IA
+## Uso transparente de IA
 
 | Herramienta | Uso concreto |
 |---|---|
-| Claude | Lista de todas las bases de datos que pueda usar para la web, Ideas para el diseño y el boceto de la web, propuesta de estructura de archivos, ayuda en corrección de errores en el HMTL, CSS y javascript. |
+| Claude | Lista de todas las bases de datos que pueda usar para la web, Ideas para el diseño y el boceto de la web, propuesta de estructura de archivos, ayuda y corrección de errores en el HMTL, CSS y javascript. |
 
 ---
 
