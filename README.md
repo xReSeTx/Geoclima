@@ -3,8 +3,8 @@
 Web interactiva para **explorar los países del mundo** y consultar **el tiempo en directo** de su capital.
 ENDTERM **M04 - Lenguajes de Marcas y Sistemas de Gestión de Información**.
 
-🔗 **Web en Vercel:** https://geoclima-tawny.vercel.app
-📁 **Repositorio:** https://github.com/xReSeTx/Geoclima
+**Web en Vercel:** https://geoclima-tawny.vercel.app
+**Repositorio:** https://github.com/xReSeTx/Geoclima
 
 ---
 
@@ -15,7 +15,7 @@ ENDTERM **M04 - Lenguajes de Marcas y Sistemas de Gestión de Información**.
 | **Temática** | Guía interactiva de países del mundo con información meteorológica en tiempo real. |
 | **Objetivo** | Hacer una web interactiva para explorar los países del mundo y para poder planificar viajes. |
 | **Target** | Viajeros, estudiantes y curiosos de la geografía. |
-| **Alcance** | Global (ya que incluye todos los países y territorios del mundo). |
+| **Alcance** | Global. |
 | **Nombre del sitio** | GeoClima |
 | **Logo del sitio** | [`assets/logo.svg`](assets/logo.svg) |
 | **Paleta de colores** | Primario **Teal**: `#00796B` (700), oscuro `#004D40` (900), claro `#B2DFDB` (100) · Acento **Amber**: `#FFC107` (500) · Texto `#212121` · Texto secundario `#5F6368` · Bordes `#BDBDBD` |
@@ -97,16 +97,11 @@ ENDTERM **M04 - Lenguajes de Marcas y Sistemas de Gestión de Información**.
 
 | Herramienta | Uso concreto |
 |---|---|
-| Claude | Lista de todas las bases de datos que pueda usar para la web, Ideas para el diseño de la web, propuesta de estructura de archivos, ayuda en corrección de errores en el HMTL, CSS y javascript. |
-| *(Añade aquí lo que hayas hecho tú: cambios, pruebas, correcciones…)* | |
+| Claude | Lista de todas las bases de datos que pueda usar para la web, Ideas para el diseño y el boceto de la web, propuesta de estructura de archivos, ayuda en corrección de errores en el HMTL, CSS y javascript. |
 
 ---
 
-## Ejecutar en local
-
-No hace falta instalar nada: abre `index.html` en el navegador o usa la extensión **Live Server** de VS Code.
-
-## 📄 Créditos
+## Créditos
 - Datos de países y población: [Banco Mundial](https://data.worldbank.org)
 - Banderas: [FlagCDN](https://flagcdn.com)
 - Datos meteorológicos: [Open-Meteo](https://open-meteo.com)
