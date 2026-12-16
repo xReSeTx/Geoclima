@@ -63,37 +63,37 @@ ENDTERM **M04 - Lenguajes de Marcas y Sistemas de Gestión de Información**.
 ### 1. Cabecera y navegación
 - El menú indica en **qué sección estás** (resaltado en ámbar) mientras haces scroll.
 - En móvil el menú se **colapsa** en un botón ☰.
-- Botones **A− / A+** para cambiar el tamaño de la letra y **🌙 / ☀️** para el modo oscuro. Las preferencias se guardan en `localStorage`.
+- Botones **A− / A+** para cambiar el tamaño de la letra y para el modo oscuro. Las preferencias se guardan en `localStorage`.
 
->  *Captura: cabecera en móvil con el menú desplegado*
+<img width="271" height="632" alt="image" src="https://github.com/user-attachments/assets/74e4ba55-9c6f-4081-9ec4-845e5a1f755a" />
 
 ### 2. Explorar países (buscador + filtros)
 - Los países y su población se cargan desde la **API del Banco Mundial** con `fetch` y `async/await` (dos peticiones en paralelo con `Promise.all`) dentro de un `try...catch`. Ninguna API necesita clave.
 - Mientras carga se muestra un **indicador de carga**. Si falla, aparece un **mensaje de error** con un botón para **reintentar**.
 - Búsqueda en **tiempo real** por nombre o capital (sin importar las tildes), filtro por **región** y orden por **nombre** o **población**.
 
-> 📸 *Captura: buscador filtrando "Europa" y ordenado por población*
+<img width="1427" height="1072" alt="image" src="https://github.com/user-attachments/assets/605adda1-3d9c-4ae9-b834-0c16a5031793" />
 
 ### 3. Panel de detalle y tiempo en directo
 - Al pulsar **"Ver tiempo"** se abre un panel con los datos del país y se consulta **Open-Meteo** con las coordenadas de la capital.
 - El panel se puede **minimizar (▲/▼)** o **cerrar (✕)**.
 
->  *Captura: panel de detalle con el tiempo de una capital*
+<img width="1383" height="1141" alt="image" src="https://github.com/user-attachments/assets/96997e98-488e-4f9d-8e4f-9f3c4ba49242" />
 
 ### 4. Regiones del mundo en cifras
 - Tabla calculada con JavaScript a partir de los datos de la API: número de países, población total y país más poblado de cada región.
-
->  *Captura: tabla de regiones*
 
 ### 5. Formulario "Planifica tu viaje"
 - Campos: nombre, email, continente (`<select>`), fecha, número de viajeros, mensaje y casilla de privacidad.
 - Validación **nativa de HTML5** (`required`, `type="email"`, `min`, `max`, `minlength`) con **mensajes en tiempo real**. El botón de enviar está **desactivado** hasta que todo es correcto.
 
-> 📸 *Captura: formulario con errores y con el mensaje de éxito*
+<img width="1425" height="991" alt="image" src="https://github.com/user-attachments/assets/7c341499-7a97-4f02-b61b-e2f049cfb4ca" />
+
+<img width="667" height="145" alt="image" src="https://github.com/user-attachments/assets/85b2ae6c-e877-4012-a252-a2a486ef97b6" />
 
 ---
 
-## Declaración transparente de IA
+## Uso de IA
 
 | Herramienta | Uso concreto |
 |---|---|
