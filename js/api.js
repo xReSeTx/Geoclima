@@ -22,20 +22,33 @@ async function pedirJSON(url) {
   return respuesta.json();
 }
 
-async function pedirListaBancoMundial(url) {
-  const datos = await pedirJSON(url);
+// El Banco Mundial solo deja pedir datos desde local; en Vercel se usa el intermediario /api/banco-mundial
+const ES_LOCAL = ['localhost', '127.0.0.1', ''].includes(location.hostname);
 
+function extraerLista(datos) {
   if (!Array.isArray(datos) || !Array.isArray(datos[1])) {
     throw new Error('La respuesta del Banco Mundial no tiene el formato esperado');
   }
-
   return datos[1];
+}
+
+// Prueba primero el camino adecuado (directo en local, intermediario en Vercel) y, si falla, el otro
+async function pedirListaBancoMundial(url, tipo) {
+  const urlIntermediario = `/api/banco-mundial?tipo=${tipo}`;
+  const [primera, segunda] = ES_LOCAL ? [url, urlIntermediario] : [urlIntermediario, url];
+
+  try {
+    return extraerLista(await pedirJSON(primera));
+  } catch (error) {
+    console.warn(`Falló ${primera}, probando ${segunda}`, error);
+    return extraerLista(await pedirJSON(segunda));
+  }
 }
 
 async function obtenerPaises() {
   const [paises, poblaciones] = await Promise.all([
-    pedirListaBancoMundial(URL_PAISES),
-    pedirListaBancoMundial(URL_POBLACION)
+    pedirListaBancoMundial(URL_PAISES, 'paises'),
+    pedirListaBancoMundial(URL_POBLACION, 'poblacion')
   ]);
 
   // Codigo ISO
