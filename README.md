@@ -99,7 +99,7 @@ ENDTERM **M04 - Lenguajes de Marcas y Sistemas de Gestión de Información**.
 
 | Herramienta | Uso concreto |
 |---|---|
-| Claude | Lista de todas las bases de datos que pueda usar para la web, Ideas para el diseño y el boceto de la web, propuesta de estructura de archivos, ayuda y corrección de errores en el HMTL, CSS y javascript. |
+| Claude | Lista de todas las bases de datos que pueda usar para la web, Ideas para el diseño y el boceto de la web, ayuda en el diseño de readme.md, propuesta de estructura de archivos, ayuda y corrección de errores en el HMTL, CSS y javascript. |
 
 ---
 
