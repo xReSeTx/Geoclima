@@ -1,13 +1,3 @@
-/* =========================================================
-   api/banco-mundial.js · Intermediario (función de Vercel)
-   La API del Banco Mundial rechaza las peticiones que llegan
-   desde una web publicada (error CORS), pero sí responde a un
-   servidor. Esta función pide los datos desde el servidor de
-   Vercel y se los devuelve a la web.
-   Uso: /api/banco-mundial?tipo=paises  o  ?tipo=poblacion
-   ========================================================= */
-
-// Solo se permiten estas dos direcciones (no se puede pedir cualquier URL)
 const URLS = {
   paises: 'https://api.worldbank.org/v2/es/country?format=json&per_page=400',
   poblacion:
@@ -32,7 +22,6 @@ module.exports = async (req, res) => {
 
     const datos = await respuesta.json();
 
-    // Los datos cambian poco: Vercel los guarda en caché 1 día
     res.setHeader('Cache-Control', 's-maxage=86400, stale-while-revalidate=3600');
     res.status(200).json(datos);
   } catch (error) {
